@@ -1,0 +1,11 @@
+ALTER TABLE customers 
+MODIFY COLUMN email VARCHAR(100) NOT NULL;
+
+ALTER TABLE customers
+ADD CONSTRAINT uc_email UNIQUE (email);
+
+ALTER TABLE customers 
+ADD CONSTRAINT chk_age CHECK (age > 0 AND age < 150);
+
+ALTER TABLE customers  
+MODIFY COLUMN customerid INT AUTO_INCREMENT;
